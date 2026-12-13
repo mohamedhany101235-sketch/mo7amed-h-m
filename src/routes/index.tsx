@@ -1,8 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+// The portal home page is the static hub at public/index.html.
+// Send the site root straight there so the portal has one clean entry link.
 export const Route = createFileRoute("/")({
+  beforeLoad: () => {
+    throw redirect({ href: "/index.html" });
+  },
   head: () => ({
     meta: [
       { title: "Go Healthy" },
@@ -13,15 +16,5 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: Index,
+  component: () => null,
 });
-
-function Index() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6">
-      <h1 className="text-5xl font-semibold tracking-tight text-foreground sm:text-7xl">
-        Go Healthy
-      </h1>
-    </main>
-  );
-}
