@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="burgundy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2B0B14" id="themeColor">
+<meta name="description" content="حكايتنا — هدية صغيرة على شكل صفحات">
+<meta name="robots" content="noindex, nofollow">
+<title>حكايتنا</title>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="حكايتنا">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<!-- ============ خلفية ============ -->
+<div class="sky" aria-hidden="true">
+  <div class="glow"></div>
+  <svg class="arch-bg" viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice">
+    <path d="M200 40 C 270 120 320 190 320 300 L320 700 L80 700 L80 300 C80 190 130 120 200 40 Z"/>
+    <path d="M200 92 C 254 160 292 216 292 306 L292 700 L108 700 L108 306 C108 216 146 160 200 92 Z"/>
+  </svg>
+  <svg class="hills" viewBox="0 0 400 220" preserveAspectRatio="none">
+    <path class="hill-a" d="M0 140 C 60 90 110 96 160 128 C 205 158 245 112 300 118 C 345 123 372 150 400 168 L400 220 L0 220 Z"/>
+    <path class="hill-b" d="M0 176 C 50 140 96 150 140 168 C 190 189 230 154 276 156 C 330 159 366 182 400 196 L400 220 L0 220 Z"/>
+  </svg>
+  <div class="bokeh" id="bokeh"></div>
+</div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- ============ الصوت ============ -->
+<audio id="song" src="assets/song.mp3" loop preload="auto"></audio>
+<button class="eq" id="eq" type="button" aria-label="الموسيقى" aria-pressed="true">
+  <span></span><span></span><span></span><span></span>
+</button>
+
+<!-- ============ الحكاية ============ -->
+<main id="story">
+
+  <!-- ١: الغلاف المقفول -->
+  <section class="chapter cover is-active" data-ch="0" aria-label="الغلاف">
+    <div class="cover-inner">
+      <p class="eyebrow">هدية صغيرة</p>
+
+      <div class="cover-card">
+        <div class="arch-frame" id="coverPhoto"></div>
+        <p class="cover-line" id="coverLine">كل حاجة هنا مستنياكي</p>
+      </div>
+
+      <form class="lock" id="lockForm" novalidate>
+        <div class="lock-row">
+          <input id="pw" type="password" inputmode="text" autocomplete="off" autocapitalize="off"
+                 spellcheck="false" placeholder="الباسورد" aria-label="الباسورد">
+          <button class="btn btn-open" type="submit">افتحي</button>
+        </div>
+        <p class="hint">الكلمة اللي بينا</p>
+        <p class="err" id="pwErr" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ٢: الجواب -->
+  <section class="chapter letter" data-ch="1" aria-label="الجواب">
+    <div class="card letter-card">
+      <p class="script" id="letterScript">لحبيبتي</p>
+      <div class="letter-body" id="letterBody"></div>
+      <p class="sign" id="letterSign"></p>
+    </div>
+    <button class="btn btn-next" type="button" data-go="2">كمّلي <span class="arrow">←</span></button>
+  </section>
+
+  <!-- ٣: الشجرة -->
+  <section class="chapter tree" data-ch="2" aria-label="الشجرة">
+    <h2 class="h" id="treeHeading">الشجرة</h2>
+    <p class="sub" id="treeSub">دوسي على أي كرة</p>
+    <div class="tree-wrap">
+      <svg class="tree-svg" viewBox="0 0 300 400" aria-hidden="true">
+        <defs>
+          <linearGradient id="tierGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--leaf-a)"/>
+            <stop offset="1" stop-color="var(--leaf-b)"/>
+          </linearGradient>
+          <radialGradient id="starGrad" cx="50%" cy="45%" r="60%">
+            <stop offset="0" stop-color="var(--gold-2)"/>
+            <stop offset="1" stop-color="var(--gold)"/>
+          </radialGradient>
+        </defs>
+        <rect x="143" y="326" width="14" height="58" rx="7" fill="var(--trunk)"/>
+        <g fill="url(#tierGrad)" stroke="var(--gold)" stroke-opacity=".55" stroke-width="1.2">
+          <path d="M150 66 L191 148 Q150 160 109 148 Z"/>
+          <path d="M150 122 L214 208 Q150 224 86 208 Z"/>
+          <path d="M150 186 L238 278 Q150 296 62 278 Z"/>
+          <path d="M150 250 L260 344 Q150 364 40 344 Z"/>
+        </g>
+        <g class="garland" fill="var(--gold-2)">
+          <circle cx="132" cy="140" r="2.4"/><circle cx="150" cy="150" r="2.4"/><circle cx="168" cy="140" r="2.4"/>
+          <circle cx="118" cy="198" r="2.4"/><circle cx="150" cy="210" r="2.4"/><circle cx="182" cy="198" r="2.4"/>
+          <circle cx="104" cy="266" r="2.6"/><circle cx="150" cy="280" r="2.6"/><circle cx="196" cy="266" r="2.6"/>
+          <circle cx="92" cy="330" r="2.6"/><circle cx="150" cy="346" r="2.6"/><circle cx="208" cy="330" r="2.6"/>
+        </g>
+        <polygon points="150.0,19.0 154.0,34.3 167.7,26.3 159.7,40.0 175.0,44.0 159.7,48.0 167.7,61.7 154.0,53.7 150.0,69.0 146.0,53.7 132.3,61.7 140.3,48.0 125.0,44.0 140.3,40.0 132.3,26.3 146.0,34.3"
+                 fill="url(#starGrad)"/>
+      </svg>
+      <div class="ornaments" id="ornaments"></div>
+    </div>
+    <button class="btn btn-next" type="button" data-go="3">كمّلي <span class="arrow">←</span></button>
+  </section>
+
+  <!-- ٤: الصور -->
+  <section class="chapter gallery" data-ch="3" aria-label="الصور">
+    <h2 class="h" id="galleryHeading">صورنا</h2>
+    <p class="sub">اسحبي الصورة</p>
+    <div class="stack" id="stack"></div>
+    <p class="counter" id="galleryCount"></p>
+    <button class="btn btn-next" type="button" data-go="4">كمّلي <span class="arrow">←</span></button>
+  </section>
+
+  <!-- ٥: العدّاد -->
+  <section class="chapter counter-ch" data-ch="4" aria-label="العدّاد">
+    <p class="eyebrow">بقالنا مع بعض</p>
+    <div class="tiles" id="tiles">
+      <div class="tile"><b id="tDays">٠</b><span>يوم</span></div>
+      <div class="tile"><b id="tHours">٠</b><span>ساعة</span></div>
+      <div class="tile"><b id="tMins">٠</b><span>دقيقة</span></div>
+      <div class="tile"><b id="tSecs">٠</b><span>ثانية</span></div>
+    </div>
+    <p class="since-line" id="sinceLine"></p>
+    <button class="btn btn-next" type="button" data-go="5">كمّلي <span class="arrow">←</span></button>
+  </section>
+
+  <!-- ٦: التواريخ -->
+  <section class="chapter timeline" data-ch="5" aria-label="التواريخ">
+    <h2 class="h" id="timelineHeading">تواريخ مش بتتنسي</h2>
+    <div class="tl" id="timeline"></div>
+    <button class="btn btn-next" type="button" data-go="6">كمّلي <span class="arrow">←</span></button>
+  </section>
+
+  <!-- ٧: الختام -->
+  <section class="chapter closing" data-ch="6" aria-label="الختام">
+    <div class="closing-arch" aria-hidden="true"></div>
+    <p class="script big" id="closingLine">و لسه الحكاية طوّالة</p>
+    <p class="closing-text" id="closingText"></p>
+    <button class="btn btn-again" type="button" id="againBtn">نرجع من الأول</button>
+    <button class="install" id="installBtn" type="button" hidden>ثبّتيها على الموبايل</button>
+  </section>
+
+</main>
+
+<nav class="dots" id="dots" aria-label="الصفحات"></nav>
+
+<!-- ============ الصورة المكبرة ============ -->
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-card" role="dialog" aria-modal="true" aria-label="صورة">
+    <div class="lb-photo" id="lbPhoto"></div>
+    <p class="lb-cap" id="lbCap"></p>
+    <button class="lb-close" id="lbClose" type="button" aria-label="إغلاق">×</button>
+  </div>
+</div>
+
+<script src="assets/crypto.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
