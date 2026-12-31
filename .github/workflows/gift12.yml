@@ -1,0 +1,36 @@
+name: gift12
+on: workflow_dispatch
+permissions:
+  contents: write
+  actions: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch both paths
+        run: |
+          set -e
+          test -f public/gift2/assets/song-from12.mp3
+          cp public/gift2/assets/song-from12.mp3 public/gift/assets/song-from12.mp3
+          for d in public/gift public/gift2; do
+            sed -i 's#song-from10\.mp3#song-from12.mp3#g' "$d/index.html" "$d/assets/app-v8.js" "$d/sw.js"
+            echo "ewogICJ2IjogMiwKICAidGhlbWUiOiAiYnVyZ3VuZHkiLAogICJtdXNpYyI6ICJhc3NldHMvc29uZy1mcm9tMTIubXAzIiwKICAia2RmIjogewogICAgInNhbHQiOiAiUDRDTE52UzhBdzNHb1NPeDBqOFp1dz09IiwKICAgICJpdGVyIjogMzEwMDAwCiAgfSwKICAiaXYiOiAiWXREL0pBOXJCeGdIQVo5ciIsCiAgImRhdGEiOiAiTnFya3Exd1RLenFReGpUTGpGVG1HVzMzL3Q3aWhOYTVOZFp3UGh6ejdqLzVUN05qelZ2Z25JVE0vTi81c2JXZVBaemxFMENUN2pkaE1lTnhXMHZvcFFOQkRvaHJYQmNEMkEraklTYXhNRWp6T1FSRXhFM1ZRemFpcnRXdzQ0aXNxd2FHb3FFTFc5WW5DeVBxTm1zNVFKempqMTZaeWFhMEduSHIwdHZ0MGxzK0ZpWEFFL3JralJEV3RQNEtnNW5VaDI3UW92aUk0NFlqNFNDYnRRRTBxbEQ5SWpwc08zcG5pK2VzaVhwbUFSeno5Tld5ajNaNEIyVHExNDBKdWV0QUZkNm1Ic1BsN29Rc2VMVXA5MEtFamhrTEt1WlBWZlB5allxK3VkWFNNYWpteVNRTU9idXlnazhkREdjSXl5a0ZXK3VXTGc0YUhzYkFFMmFVM3BBdlJ6WEwyWS9Bc0pXMHZwR215OE1QcS93ZkNHV09WdXZ2L2tUYWZTR0V2eFpOVnc4QlRLSGtOUHROcG1rK1Q0QXkxSjJreW5GSWo2Tzg0VE5RL3NWQzAxbVRMVVFEckMvWEErSFY3ZE0rQ1Jka1cyZ01RSWRJeDJ0bEZGblZvbDB6Ym5Uamg0MDFBeDdTRUpLMHJkZHA5UWhHd21oMnpBRmV1NDRCbFRnR0RxNklzQ0M2MG5wUUU5ck5VYXh3YlVoQ2lhS2tRVXQvWnRLVDVEdE9IMmxEWWVJL0lHSEszT0VSN0hjOGdQN2JEdWYwV29Va0QwUkgzbjkrS215eGUzcnp0WSs5UDVOUGJKOUFsblROMWJtZVhqb2N5dW91V0NOY2QxUHg5eDFiVjJkNHNSSWpTSzE5bU5CSmN6Nm1uc0hmVExjRzBZYU15eEMyc2J6TGx0dGV0TkoxYldwR3RQdW8rNktrYTNGWlR0TnlmeFpCMXlPY1BMK1VrWUFlN2YwOGFLamxBbGNJS2RDQ2hsTzZnRDFPYm9FdzU2QzVmZzEzN0JEOFBncWo0ZEpEdFNLelRjZldtZkZ0R0oxRDVnQzIxbzEzRDd0WDNDT3FTZ2tJRHZKUzM3aTNTbml2bjR4TVRYYzZBWDk5ZlV5WXhjU3hPY3B5UWhoellzeU15a09Fd3RDdlBGaUFmR1BiMmVYcldISTI0Q2dHMkdKeHpEUDNadFBVdGJBZURYb1NuQmpMQW5kelpWTkxpaWJYLzhVY0dmZ1JXQlR2ZEJLSXptaGcwcklwbXNVSURBZVAvdUhKck15R1VNVnAzOGxITVdPaklOemVDdjdyTktxR3VWVVFTbytDeVJWQnNrUjFYNHljNzd1bVVGdTU3TVZoQ2NKbkxVUURXRCtsSzZkWkFCWGcxQWtaZGNxb1E5cURweXFWMXFQNDl6T0lndW9wSzJqbDAwNDVBZUFNdWpyajBITWxvTFVsWlY5TWdyWElPV2lFVHZ0NmczK0JHZnQwMjFCQU9qdzFxZllVVXgvOUl4MUpnTGMyejF5KzJ0S1FaVXc4SjV5NEYxQUU5WXdiS040MS9nUTg2dEdOSk9hMTFLSTZwc25mczNETjA0M1FiTExLbmxhNGJsajZFaExac21KazZDMGpDNS95UnlrQUJkeXBYNkYvTWtLSVRYOUpDSW90R21lQzRxYVB3MTZ5RVNpRk1mWWs3OG9kYk9BOWNybmV1SnIwNVVvci9rL0YwTGRtT1hHRTdpR2grVFBCU0ZmU21ZOHlDSkMwVHA2REVjSG1VcjVKNlQyVFZNSnVzZk9HMWRxNnJXRGpTRWFLNVZtdG9IYTNOb2tXaXhLeU9yUEF4cmFaeXhpMlNBNkNIcjh5NnVTQmx5SkYxUVp6eW5ubnNKckVpODV6S1JaV1BPZlZGSWhIT1dKbHNLSll3cXVvZTJSZzNrMWdZdld0NnJ6VThXYzc1MjZuRUQ2cXNZV3Judkx1cGdlVytXckI5NmJPOTJBYWRob0dwdDNCRzRZbW1kZng0V2ZCUzJoVVVRanVvUGZnQU5HUUtneUZEUVdxY0tLWkY2VllXTEpHYXZtbTBLWmcxbkpJcnUyUStqVXlMY3FXL0pKUVJCNWxqY0FYYkwyT3ZGNUdhM3NIMWFkVlhKSFI4bklmLzRsczJRL3FKYW5zOWNjMmQwYm16c1M1WHV0N1d6VHZLU0RqREtBeklBUjB2UkpKU2MrZTA5VnV6Szl1Tjd5U1dWa1hIQXBkamlERjdvaWVGVERqdG5QVlhrNUZzK3FoY0REZU4vQ1pGajEvc2tuSE84T1RrZDdqVmgzYm1FdnJSbGpFNnJycXVmaGRDM0N6RDNDNXJmZXZ6aEtKYjcrNjVZWEVXMXpicnRCaTNjdlVVZ0VBRS90cDNKMVF5TEQ4SUYwM0szWEYzYkxpdVZ0SzlYSndlNFljYjRhTzdVR01pM0pEdS9JT0svZGJpczNUbWcxUlorZXhTVklpcUNDTkp6dVpCNHZjdlEycVlCQzRnbkxlTjZZcVltb1VPdVNMY0I5bzhFenBhVi83Q3g0ckNZRW5xNG9kQXNQaWJ2N01lZ3pzN3NxbENTWW9ERk1uRHRaczQ4UjdvUis4cDdJSVVKVzdFeHlTYUxSbTEyOFZnNnhZZGpmakR6UHdEOU42UURIS3Robnp3UG5ZZ3RqN2ZYTXRXWXZUQUo2OUZjTEgxanFnWGRuVzROSDhOcm1DeitMMVFZQTdqWC9XY1p3YVJSMTZlc0g0L1R0MEU5NjNzTDFTVEprSXNWeXNGZjVidytmcUE3ZGwrLzRGYitiR2dtOW5SOUhKSVdES3VSNi9QRXdBSWMwZGlBRXVMYytISXNFYlZrcWV2bzlFQVllYm1MUzYzd00yK0pWMWZCNmFFcTFJSE4wdVZCcDF4dVpQWkpvSmNsQXFkOHRBSGJzd0M0N2luU055QWhlRlp6VXFEMVFQY1NOdUl0eXgvUzYzN0dFMGV0SlNXQ0hFZVFqNjVyRDRXcGdZTUhlR2FWREdLMlhQVVNRZDZSR04zaDJxU0ZzRENPN2FMRDNhU3FoN2ptVW9sK2F3aDVEcFhId21wYXllM2xRTzFmR25UVzM1aVd0MEg1UmJ3NlVibFlHV0xsV2FjaFozL2hndWpBU1BoSUFpTWU4eDNJMnBLTVdTam05YkpYc0EzYU1vbUpqeFloRmExUFNZZDVwS1JDSHU3TUd0WEY4ZGswTXhPcFJYQmJmZkpDNFhURWU5bTBaaW9lMzNtWFVCcEhBN0U5WHZFdnBCWk5aNWVoNGw1ZFQvRU1jcDB5K2NkalRrL3dxSE52YUc5dkJpNE05NlZwdFZ0SENpWDhhb1c0UWpQeVk4YXRVdzNDbz0iCn0K" | base64 -d > "$d/content.json"
+          done
+          sed -i 's#hikayatna-v9#hikayatna-v10#g' public/gift/sw.js
+          sed -i 's#hikayatna-g2-v1#hikayatna-g2-v2#g' public/gift2/sw.js
+          echo "--- gift"; grep -o "hikayatna-v[0-9]*" public/gift/sw.js; grep -o "song-from1[0-9]\.mp3" public/gift/sw.js | sort -u; grep -o "song-from1[0-9]\.mp3" public/gift/index.html | sort -u
+          echo "--- gift2"; grep -o "hikayatna-g2-v[0-9]*" public/gift2/sw.js; grep -o "song-from1[0-9]\.mp3" public/gift2/sw.js | sort -u; grep -o "song-from1[0-9]\.mp3" public/gift2/index.html | sort -u
+          grep -o '"music": "assets/[^"]*"' public/gift/content.json public/gift2/content.json
+          ls -l public/gift/assets/song-from12.mp3 public/gift2/assets/song-from12.mp3
+      - name: commit
+        run: |
+          git config user.name "gift bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A public/gift public/gift2
+          git commit -m "gift: start at 0:12 (song-from12, cache bump)"
+          git push
+      - name: deploy pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY"
