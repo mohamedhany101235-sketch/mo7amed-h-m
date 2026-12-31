@@ -1,9 +1,9 @@
-const CACHE = 'hikayatna-v9';
+const CACHE = 'hikayatna-v10';
 const DATA_KEY = new URL('./content.json', self.location.href).href;
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './content.json', './assets/app.css', './assets/app-v8.js', './assets/crypto.js',
-  './assets/song-from10.mp3', './assets/cover-burgundy.jpg', './assets/cover-forest.jpg',
+  './assets/song-from12.mp3', './assets/cover-burgundy.jpg', './assets/cover-forest.jpg',
   './assets/fonts/fonts.css',
   './photos/p1-burgundy.jpg',
   './photos/p1-forest.jpg',
