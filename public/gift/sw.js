@@ -1,4 +1,4 @@
-const CACHE = 'hikayatna-v5';
+const CACHE = 'hikayatna-v6';
 const DATA_KEY = new URL('./content.json', self.location.href).href;
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
