@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>البورتال</title>
+<style>body{margin:0;background:#F7F3E8;font-family:system-ui,-apple-system,sans-serif;color:#0D1F16;direction:rtl}
+#boot{padding:40px 18px;text-align:center;font-size:14px;color:#5A6B60}</style>
+</head>
+<body>
+<div id="boot">بحمّل...</div>
+<script src="gate.js"></script>
+<script>
+(function () {
+  var boot = document.getElementById('boot');
+  function say(t) { if (boot) boot.textContent = t; }
+  function bar() {
+    return '<div id="portalOut" style="position:fixed;left:12px;bottom:12px;z-index:2147483600">'
+      + '<button id="portalOutBtn" style="font:inherit;font-size:13px;font-weight:700;padding:9px 14px;border-radius:12px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#0D1F16;box-shadow:0 8px 24px -12px rgba(0,0,0,.5)">\u062e\u0631\u0648\u062c</button></div>'
+      + '<script>document.getElementById("portalOutBtn").addEventListener("click",function(){try{sessionStorage.clear();localStorage.removeItem("portal.session");}catch(e){}location.href="index.html";});<\/script>';
+  }
+  var name = '';
+  try { name = (new URLSearchParams(location.search).get('p') || '').replace(/[^a-z0-9_-]/gi, ''); } catch (e) {}
+  if (!name) { location.replace('index.html'); return; }
+  document.title = '\u0627\u0644\u0628\u0648\u0631\u062a\u0627\u0644';
+  (async function () {
+    var ok = await PortalGate.allowed(name);
+    if (!ok) {
+      var me = PortalGate.me();
+      if (me && me.uid) say('\u0627\u0644\u0635\u0641\u062d\u0629 \u062f\u064a \u0645\u0634 \u0645\u062a\u0627\u062d\u0629 \u0644\u062d\u0633\u0627\u0628\u0643.');
+      return;
+    }
+    say('\u0628\u062d\u0645\u0651\u0644 \u0627\u0644\u0635\u0641\u062d\u0629...');
+    var html = await PortalGate.page(name);
+    if (!html) { say('\u0627\u0644\u0635\u0641\u062d\u0629 \u0645\u0634 \u0645\u0648\u062c\u0648\u062f\u0629.'); return; }
+    var out = html.replace(/<body([^>]*)>/i, function (m, attrs) { return '<body' + attrs + '>' + bar(); });
+    if (out === html) out = bar() + html;
+    document.open();
+    document.write(out);
+    document.close();
+  })();
+})();
+</script>
+</body>
+</html>
