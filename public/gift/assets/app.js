@@ -371,11 +371,25 @@ function setPlaying(on) {
   $('#eq').classList.toggle('playing', on);
   $('#eq').setAttribute('aria-pressed', on ? 'true' : 'false');
 }
-function startMusic() {
-  const pr = song.play();
-  if (pr && pr.then) pr.then(() => setPlaying(true)).catch(() => setPlaying(false));
-  else setPlaying(!song.paused);
+const MUSIC_START = 10;   /* الأغنية بتبدأ من الثانية ١٠ */
+let userStarted = false;
+
+function seekToStart() {
+  try { if (song.currentTime < MUSIC_START - 0.25) song.currentTime = MUSIC_START; } catch (e) { }
 }
+
+/* مفيش أي انتظار للصوت: play() بيتنادى على طول جوه نفس اللمسة (شرط iOS)،
+   والبداية من الثانية ١٠ بتتظبط أول ما بيانات الأغنية تبقى موجودة. */
+function startMusic() {
+  userStarted = true;
+  if (song.readyState >= 1) seekToStart();
+  const pr = song.play();
+  if (pr && pr.then) pr.then(() => { seekToStart(); setPlaying(true); }).catch(() => setPlaying(false));
+  else { seekToStart(); setPlaying(!song.paused); }
+}
+
+song.addEventListener('loadedmetadata', seekToStart);
+song.addEventListener('play', () => { if (userStarted) seekToStart(); });
 
 /* ---------- القفل ---------- */
 function busy(on) {
@@ -404,7 +418,7 @@ async function tryUnlock() {
     go(1);
   } catch (e) {
     busy(false);
-    song.pause(); song.currentTime = 0; setPlaying(false);
+    song.pause(); seekToStart(); setPlaying(false);
     $('#pwErr').textContent = 'مش هي، جربي تاني';
     const row = $('.lock-row');
     row.classList.remove('shake');
@@ -455,9 +469,17 @@ function wire() {
     startMusic();      // جوّه نفس اللمسة عشان الموبايل يسمح بالصوت
     tryUnlock();
   });
+  /* فك قفل الصوت على iOS من أول لمسة، من غير أي صوت مسموع */
   ['touchstart', 'pointerdown'].forEach(ev =>
     $('#lockForm').addEventListener(ev, () => {
       if (song.readyState === 0) { try { song.load(); } catch (e) { } }
+      try {
+        song.muted = true;
+        const p = song.play();
+        const done = () => { if (!userStarted) { try { song.pause(); seekToStart(); } catch (e) { } } song.muted = false; };
+        if (p && p.then) p.then(done).catch(() => { song.muted = false; });
+        else done();
+      } catch (e) { song.muted = false; }
     }, { passive: true, once: true })
   );
 
