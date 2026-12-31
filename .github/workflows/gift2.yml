@@ -1,0 +1,21 @@
+name: gift2 - publish a fresh copy of the gift site
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: copy public/gift to public/gift2 with a new service-worker cache
+        run: |
+          set -e
+          rm -rf public/gift2
+          cp -r public/gift public/gift2
+          sed -i "s/hikayatna-v9/hikayatna-g2-v1/g" public/gift2/sw.js
+          grep -n "CACHE =" public/gift2/sw.js
+          git config user.name "gift2 bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A public/gift2
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "gift2: fresh copy of the gift site (own service-worker cache)"; git push; fi
