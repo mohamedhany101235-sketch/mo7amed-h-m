@@ -20,7 +20,7 @@ const FALLBACK = {
   timeline: [],
   extraTimelineSlot: false,
   closing: { line: '', text: '' },
-  music: 'assets/song.mp3',
+  music: 'assets/song-kolsana.mp3',
   showPlaceholders: false
 };
 
